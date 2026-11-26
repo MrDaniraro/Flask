@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CryptoExchange | Покупка и продажа криптовалюты</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== ХЕДЕР ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1e293b;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .btn-outline:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+        .btn-primary {
+            background: #2563eb;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: scale(1.02);
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 60px 0 40px;
+            gap: 40px;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            background: #e0f2fe;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0369a1;
+            margin-bottom: 24px;
+        }
+        .hero-content h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #0f172a, #2563eb);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero-content p {
+            font-size: 18px;
+            color: #475569;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 24px;
+        }
+        .stat {
+            background: #ffffff;
+            padding: 12px 20px;
+            border-radius: 32px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border: 1px solid #eef2ff;
+        }
+        .stat h3 {
+            font-size: 28px;
+            font-weight: 800;
+        }
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 32px;
+        }
+
+        /* Курс валют */
+        .rates-panel {
+            background: white;
+            border-radius: 48px;
+            padding: 28px 32px;
+            margin: 40px 0;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.05);
+            border: 1px solid #eef2ff;
+        }
+        .rates-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .rates-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: space-between;
+        }
+        .rate-card {
+            background: #f8fafc;
+            border-radius: 28px;
+            padding: 20px 24px;
+            min-width: 160px;
+            text-align: center;
+            flex: 1;
+        }
+        .rate-card i {
+            font-size: 32px;
+            color: #2563eb;
+        }
+        .rate-card h4 {
+            margin: 12px 0 4px;
+        }
+        .price-big {
+            font-weight: 800;
+            font-size: 24px;
+            margin: 8px 0;
+        }
+
+        /* калькулятор обмена */
+        .exchange-card {
+            background: linear-gradient(125deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 40px;
+            padding: 32px;
+            margin: 40px 0;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.05);
+        }
+        .exchange-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 28px;
+            align-items: flex-end;
+        }
+        .exchange-field {
+            flex: 1;
+        }
+        .exchange-field label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .exchange-field input, .exchange-field select {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 60px;
+            border: 1px solid #cbd5e1;
+            font-size: 16px;
+            font-family: inherit;
+            background: white;
+        }
+        .result-box {
+            background: #eef2ff;
+            border-radius: 32px;
+            padding: 20px 24px;
+            text-align: center;
+            margin-top: 16px;
+        }
+        .result-box span {
+            font-weight: 800;
+            font-size: 28px;
+            color: #2563eb;
+        }
+
+        /* тарифы / способы покупки */
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 60px 0 24px;
+        }
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .plan {
+            background: white;
+            border-radius: 36px;
+            padding: 32px 24px;
+            border: 1px solid #e2e8f0;
+            transition: 0.2s;
+            text-align: center;
+        }
+        .plan:hover {
+            transform: translateY(-6px);
+            border-color: #2563eb;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+        .plan h3 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        .price {
+            font-size: 36px;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+        .btn-plan {
+            background: #2563eb10;
+            border: 1px solid #2563eb30;
+            padding: 12px;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            margin-top: 24px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-plan:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* форма заявки */
+        .contact-form {
+            background: #ffffff;
+            border-radius: 48px;
+            padding: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 40px 0 60px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            border: 1px solid #eef2ff;
+        }
+        .form-left {
+            flex: 1;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 30px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+        }
+        .form-right {
+            flex: 1;
+            background: #f1f5f9;
+            border-radius: 32px;
+            padding: 28px;
+        }
+
+        footer {
+            border-top: 1px solid #e2e8f0;
+            padding: 40px 0 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .copyright {
+            text-align: center;
+            padding: 24px 0 20px;
+            color: #5b6e8c;
+            font-size: 14px;
+        }
+
+        @media (max-width: 760px) {
+            .hero-content h1 {
+                font-size: 38px;
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Хедер -->
+    <div class="navbar">
+        <div class="logo">Crypto<span style="color:#2563eb;">Exchange</span></div>
+        <div class="nav-links">
+            <a href="#">Главная</a>
+            <a href="#rates">Курсы</a>
+            <a href="#buy">Покупка</a>
+            <a href="#contact">Контакты</a>
+            <button class="btn-outline" id="loginBtn">Войти</button>
+            <button class="btn-primary" id="registerBtn">Регистрация</button>
+        </div>
+    </div>
+
+    <!-- Hero секция -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-bolt"></i> Мгновенный обмен</div>
+            <h1>Покупайте и продавайте криптовалюту <br>без скрытых комиссий</h1>
+            <p>Надёжный сервис с лучшим курсом. Поддержка 24/7, фиат и USDT, BTC, ETH.</p>
+            <button class="btn-primary" style="padding: 14px 32px;">Начать обмен <i class="fas fa-arrow-right"></i></button>
+            <div class="hero-stats">
+                <div class="stat"><h3>15k+</h3><span>Клиентов</span></div>
+                <div class="stat"><h3>₿ 2.4M</h3><span>Объём продаж</span></div>
+                <div class="stat"><h3>99.9%</h3><span>Доступность</span></div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://placehold.co/550x450/10172a/ffffff?text=CRYPTO+CHART&font=montserrat" alt="крипто илюстрация">
+        </div>
+    </div>
+
+    <!-- Блок актуальных курсов (динамически через API) -->
+    <div id="rates">
+        <div class="rates-panel">
+            <div class="rates-title">
+                <h2><i class="fas fa-chart-line"></i> Актуальные курсы</h2>
+                <small>Обновление каждые 10 секунд</small>
+            </div>
+            <div class="rates-grid" id="cryptoRates">
+                <div class="rate-card"><i class="fab fa-bitcoin"></i><h4>BTC/USDT</h4><div class="price-big" id="btcPrice">—</div></div>
+                <div class="rate-card"><i class="fab fa-ethereum"></i><h4>ETH/USDT</h4><div class="price-big" id="ethPrice">—</div></div>
+                <div class="rate-card"><i class="fab fa-solana"></i><h4>SOL/USDT</h4><div class="price-big" id="solPrice">—</div></div>
+                <div class="rate-card"><i class="fas fa-coins"></i><h4>BNB/USDT</h4><div class="price-big" id="bnbPrice">—</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Калькулятор обмена -->
+    <div class="exchange-card" id="buy">
+        <h2 style="margin-bottom: 20px;">📊 Конвертер криптовалют</h2>
+        <div class="exchange-row">
+            <div class="exchange-field">
+                <label>Вы отдаёте</label>
+                <input type="number" id="fromAmount" placeholder="Сумма" value="100">
+            </div>
+            <div class="exchange-field">
+                <label>Валюта</label>
+                <select id="fromCurrency">
+                    <option value="BTC">BTC</option>
+                    <option value="ETH" selected>ETH</option>
+                    <option value="SOL">SOL</option>
+                    <option value="USDT">USDT</option>
+                </select>
+            </div>
+            <div class="exchange-field">
+                <label>Получаете</label>
+                <input type="text" id="toAmount" readonly placeholder="0.00">
+            </div>
+            <div class="exchange-field">
+                <label>Валюта получения</label>
+                <select id="toCurrency">
+                    <option value="USDT" selected>USDT</option>
+                    <option value="BTC">BTC</option>
+                    <option value="ETH">ETH</option>
+                    <option value="RUB">RUB</option>
+                </select>
+            </div>
+        </div>
+        <div class="result-box">
+            💰 Вы получите примерно <span id="convertedAmount">0.00</span> <span id="toCurrText">USDT</span>
+        </div>
+        <button class="btn-primary" style="margin-top: 20px; width: 100%;" id="exchangeNowBtn">Обменять сейчас</button>
+    </div>
+
+    <!-- Тарифы / способы покупки -->
+    <div>
+        <div class="section-title">💎 Выберите способ покупки</div>
+        <div class="plans">
+            <div class="plan">
+                <h3>P2P Торговля</h3>
+                <div class="price">0% комиссии</div>
+                <p>Прямые сделки между пользователями. Безопасная сделка через эскроу.</p>
+                <button class="btn-plan">Выбрать</button>
+            </div>
+            <div class="plan">
+                <h3>Быстрая покупка</h3>
+                <div class="price">1.5% комиссии</div>
+                <p>Автоматический обмен за 5 минут. Лучший курс рынка.</p>
+                <button class="btn-plan">Выбрать</button>
+            </div>
+            <div class="plan">
+                <h3>OTC сделка</h3>
+                <div class="price">Договорная</div>
+                <p>Для крупных сумм от 10 000 USDT. Личный менеджер.</p>
+                <button class="btn-plan">Выбрать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Форма заявки / связь -->
+    <div id="contact">
+        <div class="section-title">📞 Оставить заявку на обмен</div>
+        <div class="contact-form">
+            <div class="form-left">
+                <div class="form-group"><input type="text" placeholder="Ваше имя" id="nameInput"></div>
+                <div class="form-group"><input type="email" placeholder="Email или Telegram" id="emailInput"></div>
+                <div class="form-group">
+                    <select id="interestSelect">
+                        <option>Покупка USDT</option>
+                        <option>Продажа BTC</option>
+                        <option>Консультация</option>
+                    </select>
+                </div>
+                <div class="form-group"><textarea rows="3" placeholder="Сумма или комментарий"></textarea></div>
+                <button class="btn-primary" id="submitRequest">Отправить заявку</button>
+            </div>
+            <div class="form-right">
+                <h3><i class="fas fa-headset"></i> Контакты поддержки</h3>
+                <p style="margin-top: 18px;"><i class="fab fa-telegram"></i> @crypto_support_bot</p>
+                <p><i class="fas fa-envelope"></i> support@crypto-exchange.com</p>
+                <p><i class="fas fa-clock"></i> Работаем 24/7</p>
+                <hr style="margin: 20px 0;">
+                <p><strong>🚀 Надёжность:</strong> 2FA, холодное хранение, лицензия.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div><div class="logo" style="font-size: 22px;">Crypto<span style="color:#2563eb;">Exchange</span></div><p style="margin-top: 8px;">Покупка и продажа криптовалют с 2021 года.</p></div>
+        <div><h4>Информация</h4><a href="#" style="display:block; text-decoration: none; color:#475569;">Документы</a><a href="#" style="display:block;">AML/KYC</a><a href="#">Тарифы</a></div>
+        <div><h4>Помощь</h4><a href="#">FAQ</a><a href="#">Как купить</a><a href="#">API docs</a></div>
+    </footer>
+    <div class="copyright">
+        © 2025 CryptoExchange. Цифры курсов берутся из публичных API. Торговля сопряжена с рисками.
+    </div>
+</div>
+
+<script>
+    // Фейковое API получения курсов (эмуляция Binance / CoinGecko)
+    async function fetchCryptoPrices() {
+        // используем бесплатный публичный API для демонстрации (Binance public)
+        try {
+            const symbols = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT'];
+            for (let sym of symbols) {
+                const response = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${sym}`);
+                const data = await response.json();
+                const price = parseFloat(data.price);
+                const idMap = {
+                    'BTCUSDT': 'btcPrice',
+                    'ETHUSDT': 'ethPrice',
+                    'SOLUSDT': 'solPrice',
+                    'BNBUSDT': 'bnbPrice'
+                };
+                if (idMap[sym]) {
+                    document.getElementById(idMap[sym]).innerText = `$${price.toFixed(2)}`;
+                    window[`price_${sym.slice(0,3)}`] = price;
+                }
+            }
+        } catch(e) {
+            // fallback если блокировка CORS или офлайн
+            document.getElementById('btcPrice').innerText = '$63,200';
+            document.getElementById('ethPrice').innerText = '$3,450';
+            document.getElementById('solPrice').innerText = '$142.5';
+            document.getElementById('bnbPrice').innerText = '$585';
+            window.price_BTC = 63200;
+            window.price_ETH = 3450;
+            window.price_SOL = 142.5;
+            window.price_BNB = 585;
+        }
+    }
+
+    // сохранение цен в глобальную переменную
+    window.price_BTC = 0; window.price_ETH = 0; window.price_SOL = 0; window.price_USDT = 1;
+
+    // конвертер (расчёт)
+    function convertCurrency(amount, fromCurr, toCurr) {
+        let fromRate = 1, toRate = 1;
+        // получить курс в USDT
+        const prices = { BTC: window.price_BTC || 63000, ETH: window.price_ETH || 3450, SOL: window.price_SOL || 142, USDT: 1, RUB: 0.011 }; // RUB примерный
+        if (fromCurr === 'RUB') fromRate = 0.011;
+        else fromRate = prices[fromCurr] || 1;
+        if (toCurr === 'RUB') toRate = 0.011;
+        else toRate = prices[toCurr] || 1;
+
+        const amountInUSD = amount * fromRate;
+        const result = amountInUSD / toRate;
+        return result;
+    }
+
+    function updateConverter() {
+        const fromAmount = parseFloat(document.getElementById('fromAmount').value) || 0;
+        const fromCurr = document.getElementById('fromCurrency').value;
+        const toCurr = document.getElementById('toCurrency').value;
+        const resultValue = convertCurrency(fromAmount, fromCurr, toCurr);
+        document.getElementById('toAmount').value = resultValue.toFixed(6);
+        document.getElementById('convertedAmount').innerText = resultValue.toFixed(6);
+        document.getElementById('toCurrText').innerText = toCurr;
+    }
+    // события для конвертера
+    document.getElementById('fromAmount').addEventListener('input', updateConverter);
+    document.getElementById('fromCurrency').addEventListener('change', updateConverter);
+    document.getElementById('toCurrency').addEventListener('change', updateConverter);
+
+    // инициализация курсов и конвертера
+    fetchCryptoPrices();
+    setInterval(() => fetchCryptoPrices(), 15000);
+    setTimeout(() => { updateConverter(); }, 600);
+
+    // демо - кнопки обмена / заявок
+    document.getElementById('exchangeNowBtn').addEventListener('click', () => {
+        alert('⚡ Демо-режим: переадресация на шлюз оплаты. В production здесь интеграция с платёжной системой.');
+    });
+    document.getElementById('submitRequest').addEventListener('click', () => {
+        const name = document.getElementById('nameInput').value;
+        alert(`Спасибо, ${name || 'пользователь'}! Ваша заявка принята, менеджер свяжется в течение 15 минут.`);
+    });
+    document.getElementById('loginBtn').addEventListener('click', () => alert('Авторизация (демо-режим)'));
+    document.getElementById('registerBtn').addEventListener('click', () => alert('Регистрация нового аккаунта'));
+    const planBtns = document.querySelectorAll('.btn-plan');
+    planBtns.forEach(btn => btn.addEventListener('click', () => alert('Выберите сумму в конвертере или свяжитесь с поддержкой')));
+</script>
+</body>
+</html>
